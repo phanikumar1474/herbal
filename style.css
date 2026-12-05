@@ -101,3 +101,50 @@ nav ul.open{display:flex}nav li{width:100%}nav a{display:block;padding:.9rem 0;b
 .pmore{text-align:center;margin-top:2.2rem}
 .pnote{color:var(--mu);font-size:.78rem;text-align:center;max-width:760px;margin:1.6rem auto 0}
 @media(max-width:560px){.pgrid{grid-template-columns:1fr}.pchips{flex-wrap:wrap;gap:.5rem;width:100%}.pchips button{padding:.45rem 1rem;font-size:.84rem}}
+
+/* ===== Product details modal ===== */
+dialog.pmodal{border:1px solid #deecd2;border-radius:var(--r);padding:0;margin:auto;width:min(880px,92vw);max-width:880px;max-height:min(90dvh,720px);background:var(--w);color:var(--tx);box-shadow:0 30px 70px rgba(14,59,23,.28);overflow:hidden;opacity:0;transition-property:opacity,transform,display,overlay;transition-duration:.28s;transition-timing-function:cubic-bezier(.22,1,.36,1);transition-behavior:allow-discrete}
+dialog.pmodal:modal{overscroll-behavior:contain}
+dialog.pmodal[open]{display:grid}
+dialog.pmodal[open]:not([data-closing]){opacity:1}
+@starting-style{dialog.pmodal[open]:not([data-closing]){opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+  dialog.pmodal{transform:translateY(14px) scale(.96)}
+  dialog.pmodal[open]:not([data-closing]){transform:translateY(0) scale(1)}
+  @starting-style{dialog.pmodal[open]:not([data-closing]){transform:translateY(14px) scale(.96)}}
+}
+dialog.pmodal::backdrop{background-color:rgba(14,59,23,0);overflow:hidden;overscroll-behavior:contain;transition-property:background-color,backdrop-filter,display,overlay;transition-duration:.28s;transition-timing-function:cubic-bezier(.22,1,.36,1);transition-behavior:allow-discrete}
+dialog.pmodal[open]:not([data-closing])::backdrop{background-color:rgba(14,59,23,.56);backdrop-filter:blur(4px)}
+@starting-style{dialog.pmodal[open]:not([data-closing])::backdrop{background-color:rgba(14,59,23,0);backdrop-filter:blur(0px)}}
+.pmodal-card{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;height:100%;max-height:min(90dvh,720px);background:var(--w)}
+.pmodal-close{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid #deecd2;background:rgba(255,255,255,.94);color:var(--gd);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .2s,border-color .2s;box-shadow:0 4px 14px rgba(14,59,23,.12)}
+.pmodal-close:hover{background:var(--g);color:#fff;border-color:var(--g);transform:rotate(90deg)}
+.pmodal-media{background:linear-gradient(145deg,var(--bg),#e8f5dc);border-right:1px solid #e6f1dc;display:grid;place-items:center;padding:2rem;position:relative;overflow:hidden}
+.pmodal-media img{width:100%;height:100%;max-height:420px;object-fit:contain;filter:drop-shadow(0 16px 28px rgba(14,59,23,.14));transition:transform .45s ease}
+.pmodal-media:hover img{transform:scale(1.03)}
+.pmodal-media .pfb{display:none}
+.pmodal-media.nf .pfb{display:grid;gap:.25rem;justify-items:center}
+.pmodal-body{display:flex;flex-direction:column;min-height:0;background:var(--w)}
+.pmodal-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2rem 2.2rem 1.25rem}
+.pmodal-title{font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.2;margin:.7rem 0 .75rem;padding-right:2.4rem}
+.pmodal-short{font-weight:500;color:var(--tx);font-size:.96rem;line-height:1.6;margin-bottom:.75rem}
+.pmodal-desc{color:var(--mu);font-size:.9rem;line-height:1.68;margin-bottom:1.25rem}
+.pmodal-benefits{background:var(--bg);border:1px solid #deecd2;border-radius:16px;padding:1rem 1.15rem}
+.pmodal-benefits h2{font-family:'Poppins',sans-serif;font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--g);margin-bottom:.55rem}
+.pmodal-ticks{margin:0}
+.pmodal-ticks li{font-size:.87rem;font-weight:500;color:var(--tx);padding:.3rem 0 .3rem 1.85rem}
+.pmodal-ticks li:before{width:1.25rem;height:1.25rem;font-size:.72rem;top:.35rem}
+.pmodal-actions{padding:1.1rem 2.2rem 1.5rem;border-top:1px solid #eef5e8;background:var(--w);display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap}
+.pmodal-wa{flex:1;min-width:200px;justify-content:center;padding:.85rem 1.5rem;box-shadow:0 10px 22px rgba(29,122,36,.2)}
+.pmodal-note{font-size:.78rem;color:var(--mu)}
+@media(max-width:719px){
+  dialog.pmodal{width:min(520px,94vw);max-height:90dvh}
+  .pmodal-card{display:flex;flex-direction:column;max-height:90dvh}
+  .pmodal-media{flex:none;height:210px;padding:1rem 1.25rem;border-right:0;border-bottom:1px solid #e6f1dc}
+  .pmodal-media img{max-height:175px}
+  .pmodal-scroll{padding:1.3rem 1.35rem 1rem}
+  .pmodal-title{font-size:1.3rem;padding-right:2.2rem}
+  .pmodal-actions{padding:.95rem 1.35rem 1.15rem;flex-direction:column;align-items:stretch;gap:.45rem}
+  .pmodal-wa{width:100%}
+  .pmodal-note{text-align:center}
+}
